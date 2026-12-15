@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Bank Nights — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <h1>North Bank <span class="gold">Nights</span></h1>
+  <span class="tagline">Full time, floodlights on. The right-hand picture is hiding changes — find them all.</span>
+</header>
+
+<section class="hud" aria-label="Game status">
+  <span class="round" id="roundName">Round 1</span>
+  <span class="counter" id="counter">Found 0 of 8 · 8 remain</span>
+  <span class="stat" id="score">Score 0</span>
+  <span class="stat" id="mistakes">Mistakes 0</span>
+  <span class="stat" id="hints">Hints 3</span>
+  <span class="stat" id="timerText">3:00</span>
+  <div class="timer" aria-hidden="true"><div id="timerBar"></div></div>
+  <button id="hintBtn" type="button">Hint (H)</button>
+  <button id="restartBtn" type="button" class="ghost">Restart (R)</button>
+</section>
+
+<main class="panels">
+  <figure>
+    <div class="panel-wrap" id="leftWrap">
+      <canvas id="leftPanel" width="1120" height="840"></canvas>
+    </div>
+    <figcaption>Original</figcaption>
+  </figure>
+  <figure>
+    <div class="panel-wrap" id="rightWrap">
+      <canvas id="rightPanel" width="1120" height="840"></canvas>
+    </div>
+    <figcaption>Spot the changes</figcaption>
+  </figure>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="overlayTitle">Round complete!</h2>
+      <p id="overlayText"></p>
+      <button id="nextBtn" type="button">Next round</button>
+    </div>
+  </div>
+</main>
+
+<p class="message" id="message" role="status"></p>
+
+<footer>
+  Click a difference on either picture to mark it. A wrong click costs 25 points and five seconds.
+  Keys: H hint · R restart · N next round. Three rounds: First Half, Second Half, Cup Final.
+</footer>
+
+<script src="src/levels.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
